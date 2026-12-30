@@ -1,0 +1,59 @@
+# Environment variables (contains secrets — never commit)
+.env
+.env.local
+.env.*.local
+
+# Secrets and keys
+*.pem
+*.key
+*.secret
+
+# SQLite database
+agentflow.db
+agentflow.db-journal
+agentflow.db-wal
+agentflow.db-shm
+
+# Storage (agent uploads and KYC documents)
+storage/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+.venv/
+env/
+.env/
+build/
+dist/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Logs
+*.log
+logs/
+
+# Backups and sensitive data
+*.db.bak*
+*.bak
+storage_backup*/
+backup/
+agentflow_storage/
+
+# Sample and downloaded KYC documents
+backend/DUMMY/
+backend/downloads/

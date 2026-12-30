@@ -1,0 +1,12 @@
+fastapi
+uvicorn[standard]
+python-multipart
+pymongo
+python-dotenv
+pydantic-settings
+pypdf
+pillow
+email-validator
+bcrypt
+python-jose[cryptography]
+passlib[bcrypt]

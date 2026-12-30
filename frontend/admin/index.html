@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AgentFlow | Employee Dashboard</title>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="admin-page">
+
+    <aside class="sidebar">
+
+        <h2>AgentFlow<span>.</span></h2>
+
+        <p class="menu-heading">WORKSPACE</p>
+
+        <a href="/admin" class="active">Dashboard</a>
+        <a href="#kyc">KYC Submissions</a>
+        <a href="#documents">Document Management</a>
+
+        <div class="sidebar-footer">
+            TravClan Internal System
+        </div>
+
+    </aside>
+
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Open menu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <div>
+                <h1>Employee Dashboard</h1>
+                <p>Travel Agent KYC Automation</p>
+            </div>
+
+            <div class="profile">
+                <div class="avatar" id="userAvatar">SA</div>
+                <div>
+                    <strong id="userName">Loading...</strong>
+                    <small id="userRole">Employee</small>
+                </div>
+                <button id="logoutBtn" class="logout-btn">Sign Out</button>
+            </div>
+
+        </header>
+
+        <!-- WELCOME SECTION -->
+        <section class="welcome" id="welcome" hidden>
+            <h2>Welcome to AgentFlow</h2>
+            <p>
+                Manage travel agent onboarding and KYC submissions.
+            </p>
+        </section>
+
+        <!-- STATISTICS SECTION -->
+        <section class="stats" id="stats" hidden>
+            <div class="stat-card">
+                <span>Total Agents</span>
+                <h2 id="totalAgents">0</h2>
+                <small>Registered agents</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Pending KYC</span>
+                <h2 id="pendingKyc">0</h2>
+                <small>Awaiting completion</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Documents Received</span>
+                <h2 id="documentsReceived">0</h2>
+                <small>Agents with documents</small>
+            </div>
+
+            <div class="stat-card">
+                <span>Total Documents</span>
+                <h2 id="totalDocuments">0</h2>
+                <small>Files uploaded</small>
+            </div>
+        </section>
+
+        <!-- AGENT MANAGEMENT SECTION -->
+        <section class="panel" id="agents" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Travel Agent Management</h2>
+                    <p>Manage agent registration and KYC submissions.</p>
+                </div>
+                <div class="panel-actions">
+                    <button id="createAgentBtn">
+                        + Create Agent
+                    </button>
+                </div>
+            </div>
+            <div class="search-bar">
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by Member ID, Owner Name or Business Name..."
+                >
+                <button id="searchBtn">Search</button>
+                <button id="clearSearchBtn" class="secondary-btn">Clear</button>
+                <button id="refreshBtn">Refresh</button>
+            </div>
+            <div id="dashboardMessage"></div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Owner Name</th>
+                            <th>Business Name</th>
+                            <th>Documents</th>
+                            <th>Status</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="agentTableBody">
+                        <tr>
+                            <td colspan="6">Loading agents...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- KYC SUBMISSIONS SECTION -->
+        <section class="panel" id="kyc" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>KYC Submissions</h2>
+                    <p>Review and manage pending KYC documents.</p>
+                </div>
+            </div>
+            <div id="kycMessage"></div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Member ID</th>
+                            <th>Owner Name</th>
+                            <th>Business Name</th>
+                            <th>Business Type</th>
+                            <th>Status</th>
+                            <th>Documents</th>
+                            <th>Created At</th>
+                        </tr>
+                    </thead>
+                    <tbody id="kycTableBody">
+                        <tr>
+                            <td colspan="7">Loading KYC submissions...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- DOCUMENT MANAGEMENT SECTION -->
+        <section class="panel" id="documents" hidden>
+            <div class="panel-heading">
+                <div>
+                    <h2>Document Management</h2>
+                    <p>Upload and manage agent documents.</p>
+                </div>
+                <button id="uploadDocumentBtn" class="submit-btn">
+                    + Upload Document
+                </button>
+            </div>
+            <div id="documentsMessage"></div>
+            <div class="search-bar">
+                <input type="text" id="docSearchInput" placeholder="Search documents by Member ID...">
+                <button id="docSearchBtn">Search</button>
+                <button id="docClearSearchBtn" class="secondary-btn">Clear</button>
+            </div>
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Document ID</th>
+                            <th>Member ID</th>
+                            <th>Document Type</th>
+                            <th>Filename</th>
+                            <th>Uploaded At</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="documentsTableBody">
+                        <tr>
+                            <td colspan="6">Loading documents...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- CREATE AGENT MODAL -->
+        <div id="createAgentModal" class="custom-modal" hidden>
+            <div class="modal-content">
+                <button id="closeModalBtn" class="close-modal">
+                    &times;
+                </button>
+                <h2>Create Agent Invitation</h2>
+                <p>Enter the existing TravClan Member ID.</p>
+                <form id="createAgentForm">
+                    <label>Member ID</label>
+                    <input type="text" id="memberIdInput" required maxlength="50" placeholder="Enter Member ID">
+                    <button type="submit" id="generateLinkBtn">Generate Upload Link</button>
+                </form>
+                <div id="generatedLinkBox" hidden>
+                    <p>Upload link generated successfully.</p>
+                    <input type="text" id="generatedLink" readonly>
+                    <button id="copyLinkBtn">Copy Upload Link</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- AGENT DETAILS MODAL -->
+        <div id="detailsModal" class="custom-modal" hidden>
+            <div class="modal-content">
+                <button id="closeDetailsBtn" class="close-modal">
+                    &times;
+                </button>
+                <h2>Agent Details</h2>
+                <div class="modal-scrollable">
+                    <div id="agentDetailsContent"></div>
+                </div>
+            </div>
+            <button id="closeDetailsFloating" class="close-modal-floating" type="button" aria-label="Close details">
+                &times;
+            </button>
+        </div>
+
+        <!-- DOCUMENT PREVIEW MODAL -->
+        <div id="previewModal" class="custom-modal" hidden>
+            <div class="modal-content preview-modal">
+                <button id="closePreviewBtn" class="close-modal">
+                    &times;
+                </button>
+                <h2 id="previewTitle">Document Preview</h2>
+                <div id="previewContainer">
+                    <div id="previewLoading" class="preview-loading" hidden>
+                        <div class="spinner"></div>
+                        <p>Loading document...</p>
+                    </div>
+                    <div id="previewError" class="preview-error" hidden>
+                        <p id="previewErrorMessage"></p>
+                        <button id="previewRetryBtn" type="button">Retry</button>
+                    </div>
+                    <div id="previewContent" class="preview-content" hidden></div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            AgentFlow © 2026 | Internal Management Portal
+        </footer>
+
+    </main>
+
+    <script src="/static/js/admin.js"></script>
+
+</body>
+
+</html>

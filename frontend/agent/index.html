@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgentFlow | KYC Registration</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body class="agent-page">
+
+<main class="agent-container">
+
+    <header class="agent-header">
+        <h1>AgentFlow<span>.</span></h1>
+        <p>Travel Agent KYC Registration</p>
+    </header>
+
+    <section class="agent-welcome">
+        <h2>Complete Your KYC Registration</h2>
+        <p>Please provide your business information and upload the required documents.</p>
+    </section>
+
+    <div id="pageStatus">Validating your registration link...</div>
+
+    <!-- STAGE 1 -->
+
+    <form id="agentForm" hidden>
+
+        <h3>Owner Information</h3>
+
+        <label>Owner Full Name</label>
+        <input name="owner_name" required>
+
+        <label>Registered Email ID</label>
+        <input name="email" type="email" required>
+
+        <label>Phone Number</label>
+        <input name="phone" pattern="[0-9]{10}" required>
+
+        <h3>Business Information</h3>
+
+        <label>Business Type</label>
+
+        <select name="business_type" required>
+            <option value="">Select Business Type</option>
+            <option>Freelancer</option>
+            <option>Sole Proprietorship</option>
+            <option>Partnership</option>
+            <option>Company</option>
+        </select>
+
+        <label>Business Name</label>
+        <input name="business_name" required>
+
+        <label>Registered Business Address</label>
+        <textarea name="registered_address" required></textarea>
+
+        <button type="submit">Continue to Documents</button>
+
+    </form>
+
+    <!-- STAGE 2 -->
+
+    <form id="documentForm" hidden>
+
+        <h3>KYC Document Upload</h3>
+
+        <p>Upload clear and readable documents.</p>
+
+        <div id="documentFields"></div>
+
+        <div id="gstDeclarationBox" hidden>
+            <h3>GST Declaration</h3>
+            <p id="gstDeclarationText"></p>
+        </div>
+
+        <button type="submit" id="finalSubmitButton">
+            Submit KYC Documents
+        </button>
+
+    </form>
+
+    <div id="uploadStatus"></div>
+
+</main>
+
+<script src="/static/js/agent.js"></script>
+
+</body>
+</html>
